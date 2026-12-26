@@ -15,7 +15,7 @@ const sprig=`<pre aria-hidden="true">
 $('section').insertAdjacentHTML('beforeend',sprig+sprig)
 const gh='https://github.com/'
 const animals='butterflies koi jellyfish dragonflies frogs cranes crabs'.split(' ').map(id=>[id,id[0].toUpperCase()+id.slice(1),'Animals','animals.html?'+id,'DesignerStephen1',gh+'DesignerStephen1/ascii-animals'])
-const pieces=[...animals,['bloom','Blooming Lilies','Flowers','index.html','chernobayv',gh+'chernobayv/asciiFlowers'],['lily','Lily Bouquet in Bloom','Flowers','lily.html','arimecoa',gh+'arimecoa/GIVEAWAY-ASCII/blob/main/lily_bouquet.html']]
+const pieces=[...animals,['bloom','Blooming Lilies','Flowers','index.html?v=2','chernobayv',gh+'chernobayv/asciiFlowers'],['lily','Lily Bouquet in Bloom','Flowers','lily.html','arimecoa',gh+'arimecoa/GIVEAWAY-ASCII/blob/main/lily_bouquet.html']]
 const reels=[
  ['code-sakura','Code Sakura','Flowers'],
  ['particle-rose-bouquet','Particle Roses','Flowers'],
@@ -36,7 +36,7 @@ let current
 $('#total').textContent=all.length+' artworks'
 $('#grid').innerHTML=all.map(([id,title])=>`<article><a href="#${id}">
   <div class="pic"><img alt="" loading="lazy" src="thumb/${id}.jpg"></div>
-  <span class="live">● Live</span><div class="name">${title}${arrow}</div>
+  <div class="name">${title}${arrow}</div>
 </a></article>`).join('')
 const modal=$('dialog')
 function route(){

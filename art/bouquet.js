@@ -545,7 +545,6 @@
 
   const replay = () => { t0 = performance.now(); };
   window.addEventListener('resize', resize);
-  screen.addEventListener('click', replay);
   window.addEventListener('keydown', (e) => {
     if (e.key === ' ' || e.key === 'r') replay();
     if (e.key === 'p' || e.key === 'c') { palette = (palette + 1) % PALETTES.length; replay(); }
