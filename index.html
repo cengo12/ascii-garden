@@ -15,11 +15,13 @@ footer{border:0;margin:32px auto;color:#9995a0;font:13px monospace}dialog{paddin
 @media(max-width:650px){pre{display:none}section{padding:40px 0 24px}header{height:65px}header button,nav button{font-size:13px;padding:10px 13px}nav{gap:6px;margin-bottom:24px}p{font-size:14px}strong{font-size:17px}.name{font-size:18px;padding:15px}dialog header button{padding:9px}h1{font-size:12vw}}
 @media(max-width:530px){#grid{grid-template-columns:1fr;gap:18px}}
 [hidden]{display:none!important}.live{position:absolute;top:17px;left:15px;background:#121216df;padding:6px 10px;border-radius:20px;color:#ffbed3;font:12px monospace}@media(max-width:360px){nav button{padding:9px}header button{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){iframe{animation:openScene 1.35s ease-out both}@keyframes openScene{from{clip-path:circle(0%);opacity:0}to{clip-path:circle(72%);opacity:1}}}canvas{cursor:pointer}dialog footer{gap:3px}
 </style>
 <header><a href="./"><svg class="logo" viewBox="0 0 11 11"><path d="M4 0h3v1h1v2h2v1h1v3h-1v1H8v2H7v1H4v-1H3V8H1V7H0V4h1V3h2V1h1Z"/><path fill="#171419" d="M4 4h3v3H4z"/></svg>Glyphflora</a><button id="saved"></button></header>
 <main><section><h1>ASCII <i>Garden</i></h1><p>Explore a collection of flowers, animals, and hearts drawn in text.</p></section>
 <nav></nav><div id="grid"></div><p id="empty" hidden>No favorites yet. Tap a heart to save a piece.</p>
 <footer><span id="total"></span><a href="#">Back to top ↑</a></footer></main>
-<dialog><header><button id="closeArt">← Gallery</button><strong></strong><button id="full">Expand</button></header><div id="stage"></div><footer><button id="prev" aria-label="Previous">←</button><a id="credit" target="_blank" rel="noopener"></a><button id="next" aria-label="Next">→</button></footer></dialog>
-<script src="catalog.js"></script><script src="gallery.js"></script></html>
+<dialog><header><button id="closeArt">← Gallery</button><strong></strong><button id="full">Expand</button></header><div id="stage"></div><footer><button id="prev" aria-label="Previous">←</button><button id="replay" aria-label="Replay animation" title="Replay">↻</button><a id="credit" target="_blank" rel="noopener"></a><button id="next" aria-label="Next">→</button></footer></dialog>
+<script src="catalog.js"></script><script src="opening.js"></script><script src="gallery.js"></script></html>
+
 

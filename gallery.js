@@ -51,7 +51,8 @@ function route(){
  $('strong').textContent=title
  $('#credit').textContent='By '+artist+' ↗'
  $('#credit').href=url
- $('#stage').innerHTML=live?`<iframe title="${title}" src="art/${live}"></iframe>`:`<img alt="${title}" src="art/${id}.webp">`
+ $('#stage').innerHTML=live?`<iframe title="${title}" src="art/${live}"></iframe>`:`<canvas aria-label="${title}"></canvas>`
+ if(!live) drawOpening($('#stage canvas'),id)
  if(!modal.open)modal.showModal()
 }
 function step(n){
@@ -66,6 +67,7 @@ modal.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step
 $('#full').hidden=!document.fullscreenEnabled
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Exit':'Expand'
+$('#replay').onclick=route
 window.onhashchange=route
 render();route()
 
