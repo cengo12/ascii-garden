@@ -16,8 +16,7 @@ const sprig=`<pre aria-hidden="true">
 $('section').insertAdjacentHTML('beforeend',sprig+sprig)
 const gh='https://github.com/'
 const animals='butterflies koi jellyfish dragonflies frogs cranes crabs'.split(' ').map(id=>[id,id[0].toUpperCase()+id.slice(1),'Animals','animals.html?'+id,'DesignerStephen1',gh+'DesignerStephen1/ascii-animals'])
-const flora=flowers.map(([id,title])=>[id,title,title.includes('Heart')?'Hearts':'Flowers',null,'Halil Çolak','https://halilcolak.com/en/kaynak-kodlar/'+id])
-const pieces=[...flora,...animals,['bloom','Blooming Lilies','Flowers','index.html','chernobayv',gh+'chernobayv/asciiFlowers'],['lily','Lily Bouquet in Bloom','Flowers','lily.html','arimecoa',gh+'arimecoa/GIVEAWAY-ASCII/blob/main/lily_bouquet.html']]
+const pieces=[...animals,['bloom','Blooming Lilies','Flowers','index.html','chernobayv',gh+'chernobayv/asciiFlowers'],['lily','Lily Bouquet in Bloom','Flowers','lily.html','arimecoa',gh+'arimecoa/GIVEAWAY-ASCII/blob/main/lily_bouquet.html']]
 const reels=[
  ['code-sakura','Code Sakura','Flowers'],
  ['particle-rose-bouquet','Particle Roses','Flowers'],
@@ -31,26 +30,23 @@ const reels=[
  ['christmas-tree-sentences','Christmas Tree of Words'],
  ['love-letter-portrait','Love Letter Portrait'],
  ['sorry-portrait','Sorry Portrait'],
- ['sorry-teddy','Sorry Teddy','Animals'],
- ['krishna-beats','Krishna']
 ]
 for(const [id,title,category] of reels){
- const file=id==='her-garden'?'/index.html?q=low':['sorry-teddy','krishna-beats'].includes(id)?'.mp4':'.html'
+ const file=id==='her-garden'?'/index.html?q=low':'.html'
  pieces.push([id,title,category||'Reels','reels/'+id+file,'Arpita Tech AI',gh+'hamzaghaffar029/creative-code-reels-main/tree/main/'+id])
 }
-// Browser animations first, then rendered videos, then the Python collection.
+// Feature the two native lily animations first.
 const featured=['bloom','lily','butterflies','code-sakura','particle-rose-bouquet','koi']
-const native=pieces.filter(a=>a[3]&&!a[3].endsWith('.mp4'))
-const all=[...featured.map(id=>native.find(a=>a[0]===id)),...native.filter(a=>!featured.includes(a[0])),...pieces.filter(a=>a[3]?.endsWith('.mp4')),...flora]
+const all=[...featured.map(id=>pieces.find(a=>a[0]===id)),...pieces.filter(a=>!featured.includes(a[0]))]
 let favorites=new Set(),filter='All',list,current
-try{favorites=new Set(JSON.parse(localStorage.garden||'[]'))}catch{}
+try{favorites=new Set(JSON.parse(localStorage.garden||'[]').filter(id=>all.some(a=>a[0]===id)))}catch{}
 function render(){
  list=filter==='Saved'?all.filter(([id])=>favorites.has(id)):all
  $('#saved').innerHTML=heart+' Favorites'+(favorites.size?' ('+favorites.size+')':'')
  $('#saved').setAttribute('aria-pressed',filter==='Saved')
  $('#total').textContent=list.length+' artwork'+(list.length===1?'':'s')
  $('#empty').hidden=!!list.length
- $('#grid').innerHTML=list.map(([id,title,,live])=>`<article><a href="#${id}"><div class="pic"><img alt="" loading="lazy" src="${live?'thumb/'+id+'.jpg':'art/'+id+'.webp'}"></div>${live?'<span class="live">● Live</span>':''}<div class="name">${title}${arrow}</div></a><button data-id="${id}" aria-label="Favorite ${title}" aria-pressed="${favorites.has(id)}">${heart}</button></article>`).join('')
+ $('#grid').innerHTML=list.map(([id,title,,live])=>`<article><a href="#${id}"><div class="pic"><img alt="" loading="lazy" src="${'thumb/'+id+'.jpg'}"></div>${'<span class="live">● Live</span>'}<div class="name">${title}${arrow}</div></a><button data-id="${id}" aria-label="Favorite ${title}" aria-pressed="${favorites.has(id)}">${heart}</button></article>`).join('')
 }
 $('#saved').onclick=()=>{filter=filter==='Saved'?'All':'Saved';render()}
 $('#grid').onclick=e=>{
@@ -71,8 +67,7 @@ function route(){
  $('strong').textContent=title
  $('#credit').textContent='By '+artist+' ↗'
  $('#credit').href=url
- $('#stage').innerHTML=live?.endsWith('.mp4')?`<video aria-label="${title}" src="art/${live}" autoplay muted playsinline controls></video>`:live?`<iframe title="${title}" src="art/${live}" allowfullscreen></iframe>`:`<canvas aria-label="${title}"></canvas>`
- if(!live) drawOpening($('#stage canvas'),id)
+ $('#stage').innerHTML=`<iframe title="${title}" src="art/${live}" allowfullscreen></iframe>`
  if(!modal.open)modal.showModal()
 }
 function step(n){
@@ -90,4 +85,5 @@ document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElemen
 $('#replay').onclick=route
 window.onhashchange=route
 render();route()
+
 
