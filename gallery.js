@@ -20,16 +20,11 @@ const pieces=[...animals,['bloom','Blooming Lilies','Flowers','index.html','cher
 const reels=[
  ['code-sakura','Code Sakura','Flowers'],
  ['particle-rose-bouquet','Particle Roses','Flowers'],
- ['floating-flower-garden','Floating Flower Garden','Flowers'],
  ['gypsophila-golden','Golden Gypsophila','Flowers'],
- ['love-heart-td','Love Heart','Hearts'],
  ['one-tree-four-seasons','One Tree, Four Seasons'],
  ['her-garden','Her Garden','Flowers'],
- ['i-miss-you-universe','I Miss You Universe'],
  ['love-words-flower','The Language of Love','Flowers'],
  ['christmas-tree-sentences','Christmas Tree of Words'],
- ['love-letter-portrait','Love Letter Portrait'],
- ['sorry-portrait','Sorry Portrait'],
 ]
 for(const [id,title,category] of reels){
  const file=id==='her-garden'?'/index.html?q=low':'.html'

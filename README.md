@@ -9,9 +9,9 @@ Choose a piece to open it, use the arrows to browse the current collection, or p
 - [Halil Çolak](https://halilcolak.com/en/kaynak-kodlar) created the 18 Python artworks. These studies and their custom opening experiments are archived outside the live collection.
 - [chernobayv](https://github.com/chernobayv/asciiFlowers) and [arimecoa](https://github.com/arimecoa/GIVEAWAY-ASCII/blob/main/lily_bouquet.html) created the two animated lily studies.
 - [DesignerStephen1](https://github.com/DesignerStephen1/ascii-animals) created the interactive animal engine. See the [MIT license](art/animals-license.txt).
-- [Arpita Tech AI](https://github.com/Argupta99/creative-code-reels) created the 14 Creative Code Reels, taken from [Hamza Ghaffar’s copy](https://github.com/hamzaghaffar029/creative-code-reels-main). The gallery includes the 12 browser projects. Sorry Teddy and Krishna are archived as silent videos. The two portrait tools use sample artwork from Halil Çolak until a visitor chooses a local image. Photo processing runs in the browser.
+- [Arpita Tech AI](https://github.com/Argupta99/creative-code-reels) created the seven Creative Code Reels in the gallery, taken from [Hamza Ghaffar’s copy](https://github.com/hamzaghaffar029/creative-code-reels-main). Sorry Teddy and Krishna are archived as silent videos.
 
-Artwork and dependencies retain their authors' rights. Some reels use WebGL 2 and the Love Heart scene loads additional fonts from jsDelivr.
+Artwork and dependencies retain their authors' rights. Some reels use WebGL 2.
 
 ## Development
 
