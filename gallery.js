@@ -1,5 +1,4 @@
 const $=s=>document.querySelector(s)
-const heart='<svg viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/></svg>'
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 const sprig=`<pre aria-hidden="true">
       .:+:.             ✧
@@ -33,26 +32,12 @@ for(const [id,title,category] of reels){
 // Feature the two native lily animations first.
 const featured=['bloom','lily','butterflies','code-sakura','particle-rose-bouquet','koi']
 const all=[...featured.map(id=>pieces.find(a=>a[0]===id)),...pieces.filter(a=>!featured.includes(a[0]))]
-let favorites=new Set(),filter='All',list,current
-try{favorites=new Set(JSON.parse(localStorage.garden||'[]').filter(id=>all.some(a=>a[0]===id)))}catch{}
-function render(){
- list=filter==='Saved'?all.filter(([id])=>favorites.has(id)):all
- $('#saved').innerHTML=heart+' Favorites'+(favorites.size?' ('+favorites.size+')':'')
- $('#saved').setAttribute('aria-pressed',filter==='Saved')
- $('#total').textContent=list.length+' artwork'+(list.length===1?'':'s')
- $('#empty').hidden=!!list.length
- $('#grid').innerHTML=list.map(([id,title,,live])=>`<article><a href="#${id}"><div class="pic"><img alt="" loading="lazy" src="${'thumb/'+id+'.jpg'}"></div>${'<span class="live">● Live</span>'}<div class="name">${title}${arrow}</div></a><button data-id="${id}" aria-label="Favorite ${title}" aria-pressed="${favorites.has(id)}">${heart}</button></article>`).join('')
-}
-$('#saved').onclick=()=>{filter=filter==='Saved'?'All':'Saved';render()}
-$('#grid').onclick=e=>{
- const b=e.target.closest('button')
- if(!b)return
- const id=b.dataset.id
- if(favorites.has(id))favorites.delete(id);else favorites.add(id)
- try{localStorage.garden=JSON.stringify([...favorites])}catch{}
- render()
- $('#grid [data-id="'+id+'"]')?.focus({preventScroll:true})
-}
+let current
+$('#total').textContent=all.length+' artworks'
+$('#grid').innerHTML=all.map(([id,title])=>`<article><a href="#${id}">
+  <div class="pic"><img alt="" loading="lazy" src="thumb/${id}.jpg"></div>
+  <span class="live">● Live</span><div class="name">${title}${arrow}</div>
+</a></article>`).join('')
 const modal=$('dialog')
 function route(){
  current=all.find(a=>a[0]===location.hash.slice(1))
@@ -66,8 +51,7 @@ function route(){
  if(!modal.open)modal.showModal()
 }
 function step(n){
- const pool=list.includes(current)?list:all
- history.replaceState(null,'','#'+pool[(pool.indexOf(current)+n+pool.length)%pool.length][0]);route()
+ history.replaceState(null,'','#'+all[(all.indexOf(current)+n+all.length)%all.length][0]);route()
 }
 $('#prev').onclick=()=>step(-1)
 $('#next').onclick=()=>step(1)
@@ -79,6 +63,4 @@ $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():docu
 document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Exit':'Expand'
 $('#replay').onclick=route
 window.onhashchange=route
-render();route()
-
-
+route()

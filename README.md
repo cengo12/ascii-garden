@@ -2,7 +2,7 @@
 
 [Open the gallery](https://cengo12.github.io/ascii-garden/)
 
-Choose a piece to open it, use the arrows to browse the current collection, or press ↻ to replay. A direct link such as [Blooming Lilies](https://cengo12.github.io/ascii-garden/#bloom) opens the viewer immediately. Favorites stay in the current browser.
+Choose a piece to open it, use the arrows to browse the current collection, or press ↻ to replay. A direct link such as [Blooming Lilies](https://cengo12.github.io/ascii-garden/#bloom) opens the viewer immediately. In animal scenes, open Controls to customize movement and appearance. Settings are saved separately for each species in the current browser.
 
 ## Artwork credits
 

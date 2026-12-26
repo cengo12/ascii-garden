@@ -1,1 +1,41 @@
-<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:black}canvas{display:block;width:100vw;height:100dvh}</style><canvas></canvas><script src="fauna.js"></script><script>new Fauna.AnimalEngine(document.querySelector('canvas'),{animal:location.search.slice(1),theme:'dark',count:innerWidth<500?9:17})</script>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animal controls</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:black;color:#f9f5f6;font:14px system-ui;--pink:#ffabc7;color-scheme:dark}
+canvas{display:block;width:100vw;height:100dvh;font-family:Consolas,monospace;touch-action:none}
+button{cursor:pointer;background:#19191ee8;color:inherit;font:inherit;border:1px solid #ffffff30;border-radius:30px;padding:9px 15px;min-height:40px}
+button:hover,button[aria-expanded=true]{color:var(--pink);border-color:var(--pink)}
+#toggle{position:fixed;top:12px;right:12px;display:flex;align-items:center;gap:8px}
+aside{position:fixed;right:12px;top:60px;width:min(310px,100% - 24px);max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain;background:#141419f5;border:1px solid #ffffff25;border-radius:18px;scrollbar-width:thin}
+header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#19191e;padding:8px 15px;border-bottom:1px solid #ffffff1c;z-index:1}
+header b{font:20px Georgia}
+header button{font-size:13px;border:0;color:var(--pink);padding:6px}
+section{padding:10px 17px 12px}
+section+section{border-top:1px solid #ffffff1f}
+h2{font-size:13px;color:var(--pink);margin:3px 0 7px}
+label{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:13px;min-height:38px}
+label span{flex:1}
+input{margin:0;accent-color:var(--pink);cursor:pointer}
+input[type=range]{width:40%;height:32px}
+input[type=checkbox]{width:19px;height:19px}
+output{font:12px monospace;width:33px;text-align:right;color:#ddd2db}
+label:has(:disabled){opacity:.45}
+@media(max-width:550px){
+ aside{top:auto;bottom:10px;max-height:min(54dvh,100dvh - 74px);width:calc(100% - 24px)}
+}
+</style>
+<canvas></canvas>
+<button id="toggle" aria-controls="settings" aria-expanded="false">
+ <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 5h4m5 0h9M1 15h9m5 0h4"/><circle cx="7.5" cy="5" r="2.5"/><circle cx="12.5" cy="15" r="2.5"/></svg>
+ Controls
+</button>
+<aside hidden id="settings" aria-label="Animal settings">
+ <header><b>Controls</b><button id="reset">Reset</button></header>
+</aside>
+<script src="fauna.js"></script>
+<script src="controls.js"></script>
+</html>
