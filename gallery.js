@@ -15,7 +15,9 @@ const sprig=`<pre aria-hidden="true">
 $('section').insertAdjacentHTML('beforeend',sprig+sprig)
 const gh='https://github.com/'
 const animals='butterflies koi jellyfish dragonflies frogs cranes crabs'.split(' ').map(id=>[id,id[0].toUpperCase()+id.slice(1),'Animals','animals.html?'+id,'DesignerStephen1',gh+'DesignerStephen1/ascii-animals'])
-const pieces=[...animals,['bloom','Blooming Lilies','Flowers','index.html?v=2','chernobayv',gh+'chernobayv/asciiFlowers'],['lily','Lily Bouquet in Bloom','Flowers','lily.html','arimecoa',gh+'arimecoa/GIVEAWAY-ASCII/blob/main/lily_bouquet.html']]
+const pieces=[...animals,
+ ['curtain','Letter Curtain','Interactive','curtain.html','arimecoa',gh+'arimecoa/GIVEAWAY-letter-curtain'],
+ ['bloom','Blooming Lilies','Flowers','index.html?v=3','chernobayv',gh+'chernobayv/asciiFlowers'],['lily','Lily Bouquet in Bloom','Flowers','lily.html','arimecoa',gh+'arimecoa/GIVEAWAY-ASCII/blob/main/lily_bouquet.html']]
 const reels=[
  ['code-sakura','Code Sakura','Flowers'],
  ['particle-rose-bouquet','Particle Roses','Flowers'],
@@ -30,12 +32,12 @@ for(const [id,title,category] of reels){
  pieces.push([id,title,category||'Reels','reels/'+id+file,'Arpita Tech AI',gh+'hamzaghaffar029/creative-code-reels-main/tree/main/'+id])
 }
 // Feature the two native lily animations first.
-const featured=['bloom','lily','butterflies','code-sakura','particle-rose-bouquet','koi']
+const featured=['bloom','lily','curtain','butterflies','code-sakura','particle-rose-bouquet','koi']
 const all=[...featured.map(id=>pieces.find(a=>a[0]===id)),...pieces.filter(a=>!featured.includes(a[0]))]
 let current
 $('#total').textContent=all.length+' artworks'
 $('#grid').innerHTML=all.map(([id,title])=>`<article><a href="#${id}">
-  <div class="pic"><img alt="" loading="lazy" src="thumb/${id}.jpg"></div>
+  <div class="pic"><img alt="" loading="lazy" src="thumb/${id}.jpg${id==="bloom"?"?v=2":""}"></div>
   <div class="name">${title}${arrow}</div>
 </a></article>`).join('')
 const modal=$('dialog')

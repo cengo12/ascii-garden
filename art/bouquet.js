@@ -9,14 +9,15 @@
   'use strict';
 
   const RAMP = ' .:-=+*cxoaX#%&@';
-  const WORLD_W = 1000;
-  const WORLD_H = 1100;
+  // Keep flowers round. Spread the stems in landscape and stack them on phones.
+  let wide = false;
   const FPS = 30;
 
   const PALETTES = [
     { // pink lilies, like the photos
-      petal: '#f39ab2', edge: '#f9c3d2', blush: '#d99aa6', throat: '#c9dc78', vein: 'rgba(170,40,80,0.45)',
-      anther: '#4a1d10', spots: true,
+      petal: ['#ed4485','#f676a2','#f45189','#d62a73','#ff88ab','#ec3a78','#ff6997'],
+      edge: '#fff4ed', blush: '#f590a6', throat: '#ffe481', vein: 'rgba(165,12,62,0.74)',
+      anther: '#ffac35', spots: true,
     },
     { // white oriental lilies
       petal: '#f6f2ea', edge: '#ffffff', blush: '#d8dcc0', throat: '#c8d87a', vein: 'rgba(120,130,90,0.4)',
@@ -88,14 +89,19 @@
     const r = rng(11);
     const S = { stems: [], leaves: [], buds: [] };
 
-    // [top x, top y, side pedicels]
-    const tops = [
-      [310, 470, 2], [395, 360, 2], [500, 300, 3], [600, 350, 2],
-      [700, 420, 2], [740, 500, 1], [350, 560, 1], [650, 560, 1],
+    // [flower center, side buds, petal length, face angle, opening order]
+    const tops = wide ? [
+      [482,230,2,178,-16,0],[220,324,2,166,-29,2],[776,295,2,162,24,1],
+      [97,523,1,151,-52,3],[909,497,1,155,53,4],
+      [323,560,1,190,-19,5],[662,540,1,190,12,6],
+    ] : [
+      [468,205,2,155,-12,0],[277,348,1,132,-36,2],[695,306,1,133,30,1],
+      [482,473,2,182,-8,3],[739,540,1,120,48,4],
+      [294,628,1,151,-27,5],[593,693,1,161,20,6],
     ];
-    for (const [tx, ty, sides] of tops) {
-      const bx = 485 + r() * 30;
-      const stem = [[bx, 1090], [bx + (tx - bx) * 0.1, 860], [lerp(bx, tx, 0.7), ty + 220], [tx, ty]];
+    for (const [tx,ty,sides,length,face,rank] of tops) {
+      const bx = 500 - (tx - 500) * 0.14;
+      const stem = [[bx,1090],[500 + (tx - 500) * 0.045,828],[lerp(500,tx,0.73),ty+213],[tx,ty]];
       const lean = (tx - 500) * 0.1;
       const stemRef = { pts: stem, start: STEM_START + r() * 0.4 };
       S.stems.push(stemRef);
@@ -112,10 +118,10 @@
       }
 
       // buds: one at the tip, the rest on short pedicels branching just below it
-      S.buds.push({ stem, stemRef, at: 1, ped: null, dir: rad(-90 + lean + (r() - 0.5) * 10) });
+      S.buds.push({stem,stemRef,at:1,ped:null,dir:rad(-90+face),length,rank});
       for (let k = 0; k < sides; k++) {
-        const side = k % 2 ? 1 : -1;
-        const at = 0.82 + r() * 0.12;
+        const side = (tx<500?-1:1)*(k%2?-1:1);
+        const at = 0.78 + r() * 0.14;
         const base = bez(stem, at);
         const ang = rad(-90 + lean + side * (30 + r() * 25));
         const len = 40 + r() * 45;
@@ -125,15 +131,13 @@
       }
     }
 
-    // decide each bud's fate: about half open fully, a few only blush, the rest stay green
-    const order = S.buds.map((_, i) => i).sort(() => r() - 0.5);
-    order.forEach((idx, rank) => {
-      const b = S.buds[idx];
-      b.len = 120 + r() * 40;
-      b.width = 19 + r() * 5;
-      b.squash = 0.6 + r() * 0.25;
-      b.twist = (r() - 0.5) * 0.8;
-      b.droop = rad((b.dir > rad(-90) ? 1 : -1) * (15 + r() * 20));
+    S.buds.forEach((b,idx) => {
+      const rank = b.rank ?? 7 + idx%7;
+      b.len = b.length || 96 + r()*35;
+      b.width = b.len*.162;
+      b.squash = 0.85 + r() * 0.13;
+      b.twist = (r() - 0.5) * 0.42;
+      b.droop = rad((b.dir > rad(-90) ? 1 : -1) * (5 + r() * 12));
       b.colorIdx = rank;
       b.rnd = Array.from({ length: 12 }, r);
       b.grow = BUD_START + r() * 1.2;
@@ -142,7 +146,7 @@
       } else if (rank < 11) {
         b.maxOpen = 0.08; b.blush = 0.8; b.openAt = OPEN_START + 2 + r() * 4;
       } else {
-        b.maxOpen = 0; b.blush = 0.1 + r() * 0.2; b.openAt = Infinity; b.len *= 0.75;
+        b.maxOpen = 0; b.blush = 0.1 + r() * 0.2; b.openAt = Infinity;
       }
     });
     addFillers(S);
@@ -188,9 +192,10 @@
 
     // baby's breath: thin stems that fork again and again into clouds of tiny white flowers
     // small sprays tucked between the lilies, as in a florist's bouquet
-    const clouds = [
-      [340, 460], [660, 430], [500, 330], [280, 610], [740, 610],
-      [450, 610], [590, 640], [400, 340], [620, 340], [520, 520],
+    const clouds = wide ? [
+      [78,370],[241,668],[328,216],[518,717],[656,208],[785,670],[911,373],[524,502],
+    ] : [
+      [272,247],[197,514],[605,188],[398,785],[787,429],[738,712],[335,647],[590,381],
     ];
     clouds.forEach(([cx, cy], ci) => {
       const base = [485 + r() * 30, 1000 + r() * 60];
@@ -202,7 +207,7 @@
         segs.push({ x, y, x2, y2, t, w: 1.5 + depth * 0.8 });
         const t2 = t + 0.18;
         if (depth === 0) {
-          flowers.push({ x: x2, y: y2, s: 4.5 + r() * 3.5, t: t2 + r() * 0.3, puffs: 2 + Math.floor(r() * 2) });
+          flowers.push({ x: x2, y: y2, s: 2.8 + r() * 2.5, t: t2 + r() * 0.3, puffs: 2 + Math.floor(r() * 2) });
           return;
         }
         if (depth < 3 && r() < 0.75) flowers.push({ x: x2, y: y2, s: 3.5 + r() * 2.5, t: t2 + r() * 0.3, puffs: 1 });
@@ -257,9 +262,9 @@
     g.bezierCurveTo(L * 0.3, -W, L * 0.7, -W * 0.8 + bend * 0.5, L, bend);
     g.bezierCurveTo(L * 0.7, W * 0.8 + bend * 0.5, L * 0.3, W, 0, 0);
     const grad = g.createLinearGradient(0, 0, L, 0);
-    grad.addColorStop(0, '#2e6e22');
-    grad.addColorStop(0.5, lf.tint > 0.5 ? '#4c9a2e' : '#3f8a2a');
-    grad.addColorStop(1, '#78bc44');
+    grad.addColorStop(0, '#185341');
+    grad.addColorStop(0.5, lf.tint > 0.5 ? '#4aa36a' : '#298766');
+    grad.addColorStop(1, '#9edb79');
     g.fillStyle = grad;
     g.fill();
     g.strokeStyle = 'rgba(0,0,0,0.55)';
@@ -275,32 +280,61 @@
   // open, they fan out and their tips curl back.
   function tepal(g, L, W, color, edge, throat, vein, open, curl, spots, rnd) {
     const rc = smooth(0.45, 1, open);
-    const tipX = L * (1 - 0.12 * rc), tipY = curl * W * 1.6 * rc;
+    const tipX = L * (1 - 0.12 * rc), tipY = curl * W * 1.23 * rc;
     g.beginPath();
     g.moveTo(0, 0);
-    g.bezierCurveTo(L * 0.3, -W * 0.85, L * 0.72, -W * 1.05 + tipY * 0.3, tipX, tipY);
-    g.bezierCurveTo(L * 0.72, W * 1.05 + tipY * 0.3, L * 0.3, W * 0.85, 0, 0);
+    g.bezierCurveTo(L*.31,-W*.72,L*.53,-W*1.3,L*.73,tipY*.42-W*.34);
+    g.quadraticCurveTo(L*.82,tipY*.84-W*.11,tipX,tipY);
+    g.quadraticCurveTo(L*.8,tipY*.8+W*.35,L*.66,tipY*.37+W*.57);
+    g.bezierCurveTo(L*.4,W*1.24,L*.2,W*.55,0,0);
     const grad = g.createLinearGradient(0, 0, L, 0);
     grad.addColorStop(0, throat);
-    grad.addColorStop(lerp(0.45, 0.22, open), color);
+    grad.addColorStop(lerp(0.45, 0.28, open), color);
+    grad.addColorStop(.62,mix(color,edge,.54));
     grad.addColorStop(1, edge);
+    g.save();
     g.fillStyle = grad;
     g.fill();
-    g.strokeStyle = 'rgba(0,0,0,0.65)';
-    g.lineWidth = 6;
+    g.strokeStyle = open>.4 ? '#651634' : 'rgba(0,0,0,0.55)';
+    g.lineWidth = 5;
     g.stroke();
+    g.clip();
+    if(open>.4){
+      const rib=g.createLinearGradient(0,-W*.8,0,W*.8);
+      rib.addColorStop(0,'rgba(255,255,255,.6)');
+      rib.addColorStop(.42,'rgba(255,205,226,.06)');
+      rib.addColorStop(.54,'rgba(136,0,50,.45)');
+      rib.addColorStop(.92,'rgba(255,239,247,.57)');
+      g.fillStyle=rib;
+      g.fill();
+      g.strokeStyle=edge;
+      g.lineWidth=10;
+      g.stroke();
+      for(const side of [-1,1]){
+        for(let i=1;i<=3;i++){
+          const y=W*side*i*.22;
+          g.strokeStyle='rgba(255,235,229,.36)';
+          g.lineWidth=2.6;
+          g.beginPath();
+          g.moveTo(0,0);
+          g.bezierCurveTo(L*.32,y,L*.63,y+tipY*.29,tipX,tipY);
+          g.stroke();
+        }
+      }
+    }
     // seam on the bud, nectar groove on the open tepal
     g.strokeStyle = open > 0.2 ? vein : 'rgba(40,70,20,0.55)';
-    g.lineWidth = 5;
+    g.lineWidth = 3.5;
     g.beginPath(); g.moveTo(L * 0.05, 0); g.quadraticCurveTo(L * 0.6, tipY * 0.2, tipX * 0.94, tipY * 0.9); g.stroke();
     if (spots && open > 0.6) {
       g.fillStyle = `rgba(110,15,40,${(open - 0.6) * 2})`;
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 9; i++) {
         g.beginPath();
-        g.arc(L * (0.18 + rnd[i] * 0.22), (rnd[i + 4] - 0.5) * W * 0.8, 3.5, 0, Math.PI * 2);
+        g.arc(L * (0.18 + rnd[i] * 0.36), (rnd[(i+4)%12] - 0.5) * W * 1.05, 2.6+i%3*.5, 0, Math.PI * 2);
         g.fill();
       }
     }
+    g.restore();
   }
 
   function budState(b) {
@@ -335,8 +369,8 @@
     const edgeCol = mix(mix('#b4d860', pal.blush, blush), edge, smooth(0.05, 0.45, open));
     const throat = mix('#8fbf3a', pal.throat, open);
 
-    const L = b.len * (0.3 + 0.7 * grow) * (1 + 0.3 * open);
-    const W = b.width * (0.6 + 0.4 * grow) * (1 + 1.4 * open);
+    const L = b.len * grow * (.8 + .5 * open);
+    const W = b.width * grow * (1 + 1.4 * open);
 
     g.save();
     g.translate(x, y);
@@ -351,22 +385,25 @@
       g.save();
       g.rotate(rad(k * 60) * open);
       const wob = 1 + (b.rnd[(k + 3) % 12] - 0.5) * 0.12 * open;
-      tepal(g, L * wob, W, color, edgeCol, throat, pal.vein, open, k === 0 ? 0.3 : Math.sign(k) || 1, pal.spots, b.rnd);
+      const outer = Math.abs(k)%2===1;
+      tepal(g, L*wob, W*(outer?1-.21*open:1),outer?mix(color,'#8c1740',.23*open):color,edgeCol,throat,pal.vein,open,
+        (k===0?.4:Math.sign(k))*(.67+b.rnd[k+3]*.45),pal.spots,b.rnd);
       g.restore();
     }
     // stamens and pistil reach out once the tepals have parted
     const st = smooth(0.55, 1, open);
     if (st > 0) {
       for (let i = 0; i < 6; i++) {
-        const a = rad(-28 + i * 11);
-        const l = L * 0.72 * st * (0.92 + b.rnd[i] * 0.16);
-        g.strokeStyle = '#d6dca8';
-        g.lineWidth = 3;
+        const a = rad(-58 + i * 23);
+        const l = L * 0.45 * st * (0.72 + b.rnd[i] * 0.4);
+        g.strokeStyle = '#fff7be';
+        g.lineWidth = 4;
         g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l * 0.5, a * l * 0.3, Math.cos(a) * l, Math.sin(a) * l); g.stroke();
         g.fillStyle = pal.anther;
-        g.beginPath(); g.ellipse(Math.cos(a) * l, Math.sin(a) * l, 11, 4.5, a + Math.PI / 2, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(Math.cos(a) * l, Math.sin(a) * l, 10, 5.5, a + Math.PI / 2, 0, Math.PI * 2);
+        g.strokeStyle='#7f2c12';g.lineWidth=5;g.stroke();g.fill();
       }
-      const pl = L * 0.82 * st;
+      const pl = L * 0.52 * st;
       g.strokeStyle = '#cfe0a0';
       g.lineWidth = 4;
       g.beginPath(); g.moveTo(0, 0); g.lineTo(pl, 0); g.stroke();
@@ -445,6 +482,37 @@
     }
   }
 
+  function drawBow(g){
+    const p=easeOut(prog(T,3.6,1.8));
+    if(!p)return;
+    g.save();
+    g.translate(500,938);
+    g.scale(p,p);
+    for(const side of [-1,1]){
+      g.save();
+      g.scale(side,1);
+      const ribbon=g.createLinearGradient(0,0,130,0);
+      for(const [t,c] of [[0,'#8f1e48'],[.3,'#f990ad'],[.51,'#b72859'],[.84,'#ffabc4'],[1,'#ba305f']])ribbon.addColorStop(t,c);
+      g.fillStyle=ribbon;
+      const wave=9*Math.sin(T*1.7+side);
+      g.beginPath();
+      g.moveTo(0,-5);
+      g.bezierCurveTo(68,0,52,100,129+wave,117);
+      g.lineTo(95+wave,120);
+      g.lineTo(90+wave,137);
+      g.bezierCurveTo(50,111,50,37,0,10);
+      g.fill();
+      g.rotate(side*.1);
+      g.beginPath();
+      g.moveTo(0,0);g.bezierCurveTo(180,-135,177,65,0,9);
+      g.bezierCurveTo(139,29,139,-68,0,0);
+      g.fill('evenodd');
+      g.restore();
+    }
+    g.fillStyle='#fd81ab';g.fillRect(-18,-13,36,31);
+    g.restore();
+  }
+
   function drawScene(g, S, pal) {
     drawRuscus(g, S);
     drawGyp(g, S, false);
@@ -454,6 +522,7 @@
     const sorted = S.buds.slice().sort((a, b) => budState(a).open - budState(b).open || (a.openAt - b.openAt || 0));
     for (const b of sorted) drawBud(g, b, pal);
     drawGyp(g, S, true);
+    drawBow(g);
   }
 
   // ---------- ascii renderer ----------
@@ -472,14 +541,17 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = clamp(window.devicePixelRatio || 1, 1.5, 2);
     const w = window.innerWidth, h = window.innerHeight;
-    fontSize = clamp(Math.floor(Math.min(w / 100, h / 85)), 5, 11);
-    sctx.font = `bold ${fontSize}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
-    cellW = sctx.measureText('M').width || fontSize * 0.6;
-    cellH = fontSize;
+    const landscape=w/h>=1.04;
+    if(!S||wide!==landscape){wide=landscape;S=buildScene()}
     screen.width = Math.floor(w * dpr);
     screen.height = Math.floor(h * dpr);
+    // Canvas dimensions reset the drawing state, including the font.
+    fontSize = Math.round(clamp(Math.min(w/(wide?177:110),h/147),3,10)*dpr)/dpr;
+    sctx.font = `bold ${fontSize}px Consolas, "DejaVu Sans Mono", monospace`;
+    cellW = Math.round(fontSize*.62*dpr)/dpr;
+    cellH = fontSize;
     cols = Math.ceil(w / cellW);
     rows = Math.ceil(h / cellH);
     off.width = cols;
@@ -489,11 +561,12 @@
   function render(S, pal) {
     // paint the scene into the low-res buffer, correcting for tall character cells
     const aspect = cellH / cellW;
-    const sx = Math.min(cols / WORLD_W, (rows * aspect) / WORLD_H) * 0.96;
+    const sx = Math.min(cols / (wide?1190:875), (rows * aspect) / 1130);
+    const sy = sx / aspect;
     octx.setTransform(1, 0, 0, 1, 0, 0);
     octx.fillStyle = '#000';
     octx.fillRect(0, 0, cols, rows);
-    octx.setTransform(sx, 0, 0, sx / aspect, (cols - WORLD_W * sx) / 2, (rows - (WORLD_H * sx) / aspect) / 2);
+    octx.setTransform(sx, 0, 0, sy, cols/2-500*sx, rows/2-563*sy);
 
     drawScene(octx, S, pal);
 
@@ -503,12 +576,11 @@
     sctx.fillRect(0, 0, screen.width, screen.height);
     // soft glow of the same image underneath the glyphs, like a CRT bloom
     sctx.save();
-    sctx.globalAlpha = 0.42;
-    sctx.filter = `blur(${Math.round(cellH * 0.4)}px)`;
+    sctx.globalAlpha = 0.47;
     sctx.imageSmoothingEnabled = true;
     sctx.drawImage(off, 0, 0, cols * cellW, rows * cellH);
     sctx.restore();
-    sctx.textBaseline = 'top';
+    sctx.textBaseline = 'middle';
     const n = RAMP.length - 1;
     const flick = Math.floor(T * 8);
     for (let y = 0; y < rows; y++) {
@@ -524,13 +596,13 @@
         const idx = clamp(Math.round(Math.pow(v, 0.7) * n) + j, 1, n);
         const k = Math.min(1.25, (40 + 215 * v) / m);
         sctx.fillStyle = style(Math.min(255, (r * k) | 0) & 0xf8, Math.min(255, (g * k) | 0) & 0xf8, Math.min(255, (b * k) | 0) & 0xf8);
-        sctx.fillText(RAMP[idx], x * cellW, y * cellH);
+        sctx.fillText(RAMP[idx], x * cellW, (y+.5)*cellH);
       }
     }
   }
 
   // ---------- loop ----------
-  const S = buildScene();
+  let S;
   let palette = 0;
   let t0 = performance.now();
   let last = 0;
