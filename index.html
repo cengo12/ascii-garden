@@ -2,28 +2,29 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASCII Garden</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d0d10;color:#faf6f2;font:15px Arial,sans-serif;--pink:#ffabc7}button,a{color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;font:inherit}button,a,header,nav,footer{display:flex;align-items:center;justify-content:center;gap:9px}button:hover,a:hover{color:var(--pink)}
+*{box-sizing:border-box}body{margin:0;background:#0d0d10;color:#faf6f2;font:15px Arial,sans-serif;--pink:#ffabc7}button,a{color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;font:inherit}button,a,header,footer{display:flex;align-items:center;justify-content:center;gap:9px}button:hover,a:hover{color:var(--pink)}
 header,footer{height:76px;padding:0 5%;justify-content:space-between;border-bottom:1px solid #27262b}header a{font:bold 20px Georgia;letter-spacing:-.7px}header button,footer a{font:14px Arial;color:#ccc8ce}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .logo{width:30px;height:30px;fill:var(--pink);stroke:none}
 main{width:min(1160px,90%);margin:auto}section{text-align:center;position:relative;padding:52px 0 32px}
 h1{font:normal clamp(44px,7vw,90px)/1 Georgia;letter-spacing:-.065em;margin:0}i{color:var(--pink);font-weight:400}p{color:#aaa7b1;line-height:1.6;margin:17px 0 0}pre{position:absolute;top:27px;left:4%;font:bold clamp(8px,1vw,14px)/1 monospace;color:#e98cac;text-shadow:0 0 10px #fc78ae55}pre:last-child{left:auto;right:4%;transform:scaleX(-1)}pre span{color:#87ae97}
-nav{margin-bottom:34px;flex-wrap:wrap}nav button,header button{border:1px solid #343339;border-radius:30px;padding:11px 19px;font-size:14px}button[aria-pressed=true]{color:#24151e;background:var(--pink);border-color:var(--pink)}
+header button{border:1px solid #343339;border-radius:30px;padding:11px 19px;font-size:14px}button[aria-pressed=true]{color:#24151e;background:var(--pink);border-color:var(--pink)}
 #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 21px}article{background:#17171b;position:relative;border:1px solid #2e2d33;border-radius:17px;overflow:hidden}article:hover{border-color:#986779}article a{display:block}.pic{display:flex;justify-content:center;background:#000;aspect-ratio:1.39;overflow:hidden}.pic img{height:100%;max-width:100%;object-fit:contain;transition:transform .5s;filter:brightness(1.14)}article:hover img{transform:scale(1.045)}
 .name{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;font:21px Georgia;letter-spacing:-.5px}.name svg{color:#bab5bf}article button{position:absolute;top:13px;right:13px;background:#131318b3;border:1px solid #ffffff29;border-radius:50%;width:38px;height:38px}article button[aria-pressed=true] svg{fill:currentColor}
 footer{border:0;margin:32px auto;color:#9995a0;font:13px monospace}dialog{padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:black;color:white;border:0}dialog[open]{display:grid;grid-template-rows:auto 1fr auto}dialog header,dialog footer{height:68px;margin:0;padding:0 3%;background:#101013}dialog footer button{padding:10px;font-size:24px}#stage{position:relative}#stage>*{position:absolute;inset:0;width:100%;height:100%;border:none;object-fit:contain}body:has(dialog[open]){overflow:hidden}strong{font:22px Georgia}#empty{text-align:center;padding:50px 0}
 @media(max-width:850px){#grid{grid-template-columns:repeat(2,1fr)}pre{left:0}pre:last-child{right:0}}
-@media(max-width:650px){pre{display:none}section{padding:40px 0 24px}header{height:65px}header button,nav button{font-size:13px;padding:10px 13px}nav{gap:6px;margin-bottom:24px}p{font-size:14px}strong{font-size:17px}.name{font-size:18px;padding:15px}dialog header button{padding:9px}h1{font-size:12vw}}
+@media(max-width:650px){pre{display:none}section{padding:40px 0 24px}header{height:65px}header button{font-size:13px;padding:10px 13px}p{font-size:14px}strong{font-size:17px}.name{font-size:18px;padding:15px}dialog header button{padding:9px}h1{font-size:12vw}}
 @media(max-width:530px){#grid{grid-template-columns:1fr;gap:18px}}
-[hidden]{display:none!important}.live{position:absolute;top:17px;left:15px;background:#121216df;padding:6px 10px;border-radius:20px;color:#ffbed3;font:12px monospace}@media(max-width:360px){nav button{padding:9px}header button{font-size:12px}}
+[hidden]{display:none!important}.live{position:absolute;top:17px;left:15px;background:#121216df;padding:6px 10px;border-radius:20px;color:#ffbed3;font:12px monospace}@media(max-width:360px){header button{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){iframe{animation:openScene 1.35s ease-out both}@keyframes openScene{from{clip-path:circle(0%);opacity:0}to{clip-path:circle(72%);opacity:1}}}canvas{cursor:pointer}dialog footer{gap:3px}
-@media(max-width:450px){nav{gap:4px}nav button{font-size:12px;padding:10px clamp(6px,2.1vw,10px)}dialog header{gap:4px}strong{text-align:center;font-size:15px}dialog header button{font-size:12px;white-space:nowrap}} #stage{min-height:0}
+@media(max-width:450px){dialog header{gap:4px}strong{text-align:center;font-size:15px}dialog header button{font-size:12px;white-space:nowrap}} #stage{min-height:0}
 </style>
 <header><a href="./"><svg class="logo" viewBox="0 0 11 11"><path d="M4 0h3v1h1v2h2v1h1v3h-1v1H8v2H7v1H4v-1H3V8H1V7H0V4h1V3h2V1h1Z"/><path fill="#171419" d="M4 4h3v3H4z"/></svg>Glyphflora</a><button id="saved"></button></header>
 <main><section><h1>ASCII <i>Garden</i></h1><p>Choose an artwork and watch it take shape.</p></section>
-<nav></nav><div id="grid"></div><p id="empty" hidden>No favorites yet. Tap a heart to save a piece.</p>
+<div id="grid"></div><p id="empty" hidden>No favorites yet. Tap a heart to save a piece.</p>
 <footer><span id="total"></span><a href="#">Back to top ↑</a></footer></main>
 <dialog><header><button id="closeArt">← Gallery</button><strong></strong><button id="full">Expand</button></header><div id="stage"></div><footer><button id="prev" aria-label="Previous">←</button><button id="replay" aria-label="Replay animation" title="Replay">↻</button><a id="credit" target="_blank" rel="noopener"></a><button id="next" aria-label="Next">→</button></footer></dialog>
-<script src="catalog.js"></script><script src="opening.js"></script><script src="gallery.js"></script></html>
+<script src="catalog.js"></script><script src="opening.js?v=2"></script><script src="gallery.js?v=2"></script></html>
+
 
 
 

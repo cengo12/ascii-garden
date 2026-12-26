@@ -38,20 +38,20 @@ for(const [id,title,category] of reels){
  const file=id==='her-garden'?'/index.html?q=low':['sorry-teddy','krishna-beats'].includes(id)?'.mp4':'.html'
  pieces.push([id,title,category||'Reels','reels/'+id+file,'Arpita Tech AI',gh+'hamzaghaffar029/creative-code-reels-main/tree/main/'+id])
 }
-const order=[7,18,3,27,0,10,25,28,20,26,19,29,2]
-const all=[...order.map(i=>pieces[i]),...pieces.filter((_,i)=>!order.includes(i))]
+// Browser animations first, then rendered videos, then the Python collection.
+const featured=['bloom','lily','butterflies','code-sakura','particle-rose-bouquet','koi']
+const native=pieces.filter(a=>a[3]&&!a[3].endsWith('.mp4'))
+const all=[...featured.map(id=>native.find(a=>a[0]===id)),...native.filter(a=>!featured.includes(a[0])),...pieces.filter(a=>a[3]?.endsWith('.mp4')),...flora]
 let favorites=new Set(),filter='All',list,current
 try{favorites=new Set(JSON.parse(localStorage.garden||'[]'))}catch{}
 function render(){
- list=all.filter(([id,,cat,path])=>filter==='All'||cat===filter||filter==='Reels'&&path?.startsWith('reels/')||filter==='Saved'&&favorites.has(id))
+ list=filter==='Saved'?all.filter(([id])=>favorites.has(id)):all
  $('#saved').innerHTML=heart+' Favorites'+(favorites.size?' ('+favorites.size+')':'')
  $('#saved').setAttribute('aria-pressed',filter==='Saved')
- $('nav').innerHTML=['All','Flowers','Animals','Hearts','Reels'].map(k=>`<button aria-pressed="${filter===k}">${k}</button>`).join('')
  $('#total').textContent=list.length+' artwork'+(list.length===1?'':'s')
  $('#empty').hidden=!!list.length
  $('#grid').innerHTML=list.map(([id,title,,live])=>`<article><a href="#${id}"><div class="pic"><img alt="" loading="lazy" src="${live?'thumb/'+id+'.jpg':'art/'+id+'.webp'}"></div>${live?'<span class="live">● Live</span>':''}<div class="name">${title}${arrow}</div></a><button data-id="${id}" aria-label="Favorite ${title}" aria-pressed="${favorites.has(id)}">${heart}</button></article>`).join('')
 }
-$('nav').onclick=e=>{if(e.target.matches('button')){filter=e.target.textContent;render()}}
 $('#saved').onclick=()=>{filter=filter==='Saved'?'All':'Saved';render()}
 $('#grid').onclick=e=>{
  const b=e.target.closest('button')
